@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEROD - Zero Odor. Pure Confidence.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#000;color:#fff;text-align:center;}
+.container{padding:20px; max-width:500px; margin:auto;}
+h1{font-size:42px;letter-spacing:3px;margin-top:40px;}
+.tagline{color:#ccc;margin:10px 0 20px;}
+.gold{color:#C6A75E;}
+.button{
+    display:inline-block;
+    padding:15px 30px;
+    margin:10px;
+    border-radius:30px;
+    background:#C6A75E;
+    color:#000;
+    font-weight:600;
+    text-decoration:none;
+}
+.button[style]{color:#C6A75E;}
+.section{margin:50px 0;}
+.card{
+    background:#111;
+    border:1px solid #C6A75E;
+    padding:20px;
+    border-radius:15px;
+    margin:15px 0;
+}
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #444;
+    background:#000;
+    color:#fff;
+}
+.timer{
+    font-size:22px;
+    margin:15px 0;
+    color:#ff4d4d;
+    font-weight:600;
+}
+.stock{
+    color:#ff4d4d;
+    font-weight:600;
+    margin-bottom:20px;
+    animation:blink 1s infinite;
+}
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.4;}
+    100%{opacity:1;}
+}
+img{max-width:100%;height:auto;}
+footer{
+    margin-top:50px;
+    padding:20px;
+    border-top:1px solid #222;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="gold">ZEROD</h1>
+<p class="tagline">Zero Odor. Pure Confidence.</p>
+
+<div class="timer" id="countdown"></div>
+<div class="stock" id="stock"></div>
+
+<a href="#order" class="button">Buy Now – ₹149</a>
+
+<div class="section">
+    <img src="https://via.placeholder.com/300x300.png?text=ZEROD" width="250">
+</div>
+
+<div class="section">
+    <div class="card">
+        <h3 class="gold">Advanced Bacteria Protection</h3>
+        <p>Instant odor control with powerful formula.</p>
+    </div>
+
+    <div class="card">
+        <h3 class="gold">Luxury Long-Lasting Fragrance</h3>
+        <p>Premium scent for all-day confidence.</p>
+    </div>
+
+    <div class="card">
+        <h3 class="gold">Premium Quality</h3>
+        <p>Carefully crafted high-performance blend.</p>
+    </div>
+</div>
+
+<div class="section" id="order">
+    <h2 class="gold">Order Zerod Now</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="tel" id="phone" placeholder="Phone Number">
+    <textarea id="address" placeholder="Full Address"></textarea>
+
+    <a href="#" onclick="orderWhatsApp()" class="button">Order via WhatsApp</a>
+    <a href="#" onclick="payNow()" class="button" style="background:#fff;">Pay Online</a>
+</div>
+
+</div>
+
+<footer>
+© 2026 ZEROD. All Rights Reserved.
+</footer>
+
+<script>
+/* COUNTDOWN TIMER (24 HOURS) */
+var countDownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+  "🔥 Offer Ends In: " + hours + "h "
+  + minutes + "m " + seconds + "s ";
+
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("countdown").innerHTML = "Offer Expired";
+  }
+}, 1000);
+
+/* LIMITED STOCK */
+var stockCount = 20;
+document.getElementById("stock").innerHTML = "⚡ Only " + stockCount + " Bottles Left!";
+
+setInterval(function(){
+  if(stockCount > 5){
+    stockCount--;
+    document.getElementById("stock").innerHTML = "⚡ Only " + stockCount + " Bottles Left!";
+  }
+},15000);
+
+/* WHATSAPP ORDER */
+function orderWhatsApp(){
+    var name=document.getElementById("name").value;
+    var phone=document.getElementById("phone").value;
+    var address=document.getElementById("address").value;
+
+    if(!name || !phone || !address){
+        alert("Please fill all details before ordering.");
+        return;
+    }
+
+    var message = "New Order:%0AName: "+name+"%0APhone: "+phone+"%0AAddress: "+address+"%0AProduct: Zerod Premium Shoe Spray - ₹149";
+
+    window.open("https://wa.me/918815497284?text="+message,"_blank");
+
+    alert("Thank you for choosing ZEROD 💎\n\nYour order request has been received.\nOur team will confirm your order within 5 minutes.\n\nStay Fresh. Stay Confident.");
+}
+
+/* RAZORPAY */
+function payNow(){
+    var options = {
+        "key": "RAZORPAY_KEY_ID",
+        "amount": "14900",
+        "currency": "INR",
+        "name": "ZEROD",
+        "description": "Zerod Premium Shoe Spray",
+        "prefill": {
+            "name": document.getElementById("name").value,
+            "contact": document.getElementById("phone").value
+        },
+        "handler": function (response){
+            alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    rzp1.open();
+}
+</script>
+
+</body>
+</html>
